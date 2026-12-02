@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1635">
+  <meta name="description" content="顾峻铭的 APP 与小程序设计作品展示。">
+  <title>APP 设计 | 顾峻铭</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="footer.css">
+  <link rel="stylesheet" href="app-design.css">
+  <link rel="stylesheet" href="project-navigation.css">
+  <link rel="stylesheet" href="project-index.css">
+  <script src="script.js" defer></script>
+  <script src="project-index.js" defer></script>
+</head>
+<body>
+  <header class="header reveal">
+    <a class="logo" href="index.html#home" aria-label="返回首页"><img src="assets/LOGO.png" alt="GJM"></a>
+    <div class="header-actions">
+      <a class="email" href="mailto:2621275257@qq.com">2621275257@qq.com</a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">菜单 <span class="menu-lines" aria-hidden="true"><i></i><i></i></span></button>
+    </div>
+    <nav class="menu" id="menu" aria-label="主导航" hidden>
+      <a href="index.html#home" data-menu-link>首页 <span>01</span></a>
+      <a href="index.html#services" data-menu-link>我能做什么 <span>02</span></a>
+      <a href="index.html#projects" data-menu-link>设计作品 <span>03</span></a>
+      <a href="index.html#about" data-menu-link>关于我 <span>04</span></a>
+      <a href="index.html#experience" data-menu-link>工作经历 <span>05</span></a>
+      <a href="#contact" data-menu-link>联系方式 <span>06</span></a>
+      <a href="assets/resume.pdf" target="_blank" rel="noopener" data-menu-link>我的简历 <span>↗</span></a>
+      <a href="assets/portfolio.pdf" target="_blank" rel="noopener" data-menu-link>个人作品集 <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main class="app-design">
+    <div class="app-intro">
+      <h1 class="reveal">APP设计</h1>
+      <p class="reveal">影视拍摄租赁小程序 · 发制品小程序<br>职业测评小程序</p>
+    </div>
+    <div class="app-cases">
+      <section class="app-case" id="app-film" aria-label="影视拍摄租赁小程序：项目背景与首页设计">
+        <img src="assets/app-design/影视租赁22%201.png" width="2992" height="4980" alt="影视拍摄租赁小程序项目背景及首页设计" fetchpriority="high" decoding="async">
+      </section>
+      <section class="app-case" aria-label="影视拍摄租赁小程序：页面展示">
+        <img src="assets/app-design/影视租赁页面展示%201.png" width="2992" height="7270" alt="影视拍摄租赁小程序页面展示" loading="lazy" decoding="async">
+      </section>
+      <img class="app-separator" src="assets/app-design/点点.png" width="40" height="148" alt="" aria-hidden="true" loading="lazy">
+      <section class="app-case app-case-framed" id="app-hair" aria-label="发制品小程序">
+        <img src="assets/app-design/original/发制品.png" width="3840" height="13898" alt="发制品小程序项目与页面设计展示" loading="lazy" decoding="async">
+      </section>
+      <img class="app-separator" src="assets/app-design/点点.png" width="40" height="148" alt="" aria-hidden="true" loading="lazy">
+      <section class="app-case app-case-framed" id="app-career" aria-label="职业测评小程序">
+        <img src="assets/app-design/original/职业测评.png" width="3840" height="15108" alt="职业测评小程序项目与页面设计展示" loading="lazy" decoding="async">
+      </section>
+    </div>
+    <nav class="project-navigation" aria-label="作品页面导航">
+      <a class="project-arrow" href="graphic-design.html" aria-label="上一个作品：平面设计">←</a>
+      <a class="project-home" href="index.html#projects">更多作品</a>
+      <a class="project-arrow" href="web-design.html" aria-label="下一个作品：Web/后台设计">→</a>
+    </nav>
+  </main>
+
+  <nav class="project-index" aria-label="本页项目导航">
+    <a href="#app-film" aria-label="01 影视拍摄租赁小程序" title="影视拍摄租赁小程序" aria-current="location">01</a>
+    <a href="#app-hair" aria-label="02 发制品小程序" title="发制品小程序">02</a>
+    <a href="#app-career" aria-label="03 职业测评小程序" title="职业测评小程序">03</a>
+  </nav>
+
+  <footer class="contact-footer" id="contact">
+    <div class="contact-inner">
+      <div class="contact-copy reveal">
+        <a class="contact-logo" href="index.html#home" aria-label="返回首页"><img src="assets/logo2.png" alt="GJM"></a>
+        <h2>感谢您的观看，期待您的联系！</h2>
+        <p>保持思考，保持热爱，持续探索设计的更多可能。期待与您相遇，在未来的合作中创造更多价值。</p>
+        <div class="contact-actions">
+          <a class="pill pill-primary" href="assets/resume.pdf" target="_blank" rel="noopener">我的简历 <span aria-hidden="true">→</span></a>
+          <a class="pill pill-outline" href="assets/portfolio.pdf" target="_blank" rel="noopener">个人作品集 <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="contact-details reveal">
+        <div class="profile contact-profile">
+          <img src="assets/头像.jpg" alt="顾峻铭">
+          <span><strong>顾峻铭</strong><small>UI设计/平面设计</small></span>
+          <i aria-hidden="true"></i>
+        </div>
+        <a class="contact-link" href="tel:18366086049"><img src="assets/电话.png" alt="">18366086049</a>
+        <a class="contact-link" href="mailto:2621275257@qq.com"><img src="assets/邮箱.png" alt="">2621275257@qq.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

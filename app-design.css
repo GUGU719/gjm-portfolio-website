@@ -1,0 +1,33 @@
+.app-design{background:#050d2b;padding-bottom:180px}
+.app-intro{padding:220px 6% 90px;text-align:center;background:linear-gradient(180deg,#1b2259 0%,#050d2b 100%)}
+.app-intro h1{font-size:72px;line-height:1.2;font-weight:400}
+.app-intro p{margin-top:20px;color:var(--muted);font-size:20px;line-height:1.7}
+.app-intro p.reveal{--reveal-delay:.1s}
+.project-description{width:78%;max-width:1496px;margin:0 auto 40px;color:var(--muted);font-size:16px;line-height:1.8}
+.project-description p+p{margin-top:12px}
+.app-cases{width:78%;max-width:1496px;margin:0 auto;display:grid;gap:40px}
+.app-case{min-width:0}
+.app-case img{width:100%;height:auto}
+.app-case-framed{padding:1.74%;background:#222742;border-radius:clamp(4px,2.08vw,40px);overflow:hidden}
+.app-case-framed img{border-radius:clamp(2px,.73vw,14px)}
+.app-separator{width:20px;height:74px;object-fit:contain;justify-self:center;margin:0 auto}
+@media(max-width:1600px){
+  .app-design{padding-bottom:135px}
+  .app-intro{padding:170px 6% 70px}
+  .app-intro h1{font-size:54px}
+  .app-intro p{font-size:16px;margin-top:15px}
+  .app-cases{gap:28px}
+  .project-description{margin-bottom:28px;font-size:14px}
+  .app-separator{width:15px;height:56px}
+}
+@media(max-width:700px){
+  .app-design{padding-bottom:85px}
+  .app-intro{padding:150px 6% 55px}
+  .app-intro h1{font-size:42px}
+  .app-intro p{font-size:14px}
+  .app-cases{width:88%;gap:18px}
+  .app-case-framed{border-radius:clamp(4px,2.35vw,17px)}
+  .app-case-framed img{border-radius:clamp(2px,.82vw,6px)}
+  .project-description{width:88%;margin-bottom:18px;font-size:13px}
+  .app-separator{width:12px;height:44px}
+}

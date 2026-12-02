@@ -1,0 +1,5 @@
+.skill-item{display:inline-flex;align-items:center;gap:12px;white-space:nowrap}
+.skill-item img,.skill-icon-placeholder{display:block;width:30px;height:30px;flex:none;border-radius:6px}
+.skill-item img{object-fit:contain}
+.skill-icon-placeholder{display:grid;place-items:center;background:#303a5d;color:#f2f4fb;font-family:Urbanist,"PingFang SC",sans-serif;font-size:12px;font-style:normal;font-weight:700}
+@media(max-width:1600px){.skill-item img,.skill-icon-placeholder{width:25px;height:25px}.skill-item{gap:10px}.skill-icon-placeholder{font-size:10px}}

@@ -1,0 +1,36 @@
+.contact-footer{background:#00132e;padding:160px 0 185px}
+.contact-inner{width:74.5%;max-width:1430px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:start}
+.contact-logo{display:block;width:max-content;margin:-16px 0 -16px -22px}
+.contact-logo img{width:141px}
+.contact-copy h2{font-size:39px;line-height:1.35;font-weight:400;margin:20px 0 24px}
+.contact-copy>p{max-width:500px;color:var(--muted);font-size:20px;line-height:1.9}
+.contact-actions{display:flex;flex-wrap:wrap;gap:20px;margin-top:48px}
+.contact-actions .pill{height:48px;padding:5px 6px 5px 20px;gap:16px;font-size:14px}
+.contact-actions .pill span{width:38px;height:38px;font-size:20px}
+.contact-details{padding-top:8px}
+.contact-profile{width:237px;margin-bottom:24px;border:1px solid #ffffff20}
+.contact-link{display:flex;align-items:center;gap:13px;width:max-content;max-width:100%;margin-top:16px;color:var(--muted);font-size:24px;line-height:1.4;transition:color .4s ease,transform .4s ease}
+.contact-link img{width:28px;height:28px;object-fit:contain;flex:none}
+.contact-link:hover{color:var(--lime);transform:translateX(4px)}
+@media(max-width:1600px){
+  .contact-footer{padding:115px 0 130px}
+  .contact-copy h2{font-size:30px;margin:15px 0 18px}
+  .contact-copy>p{font-size:15px}
+  .contact-actions{gap:14px;margin-top:34px}
+  .contact-actions .pill{height:40px;padding:4px 5px 4px 15px;gap:12px;font-size:12px}
+  .contact-actions .pill span{width:30px;height:30px;font-size:17px}
+  .contact-profile{width:190px;margin-bottom:20px}
+  .contact-link{font-size:18px;gap:10px;margin-top:12px}
+  .contact-link img{width:23px;height:23px}
+}
+@media(max-width:900px){.contact-inner{width:88%}}
+@media(max-width:700px){
+  .contact-footer{padding:85px 0 100px}
+  .contact-inner{grid-template-columns:1fr;gap:55px}
+  .contact-copy h2{font-size:26px}
+  .contact-copy>p{max-width:480px}
+  .contact-actions{margin-top:28px}
+  .contact-details{padding-top:0}
+}
+@media(max-width:380px){.contact-copy h2{font-size:23px}.contact-link{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.contact-link{transition:none}.contact-link:hover{transform:none}}

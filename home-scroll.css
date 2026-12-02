@@ -1,0 +1,13 @@
+.home-scroll-active body{overflow-x:clip}
+.home-scroll-active .reveal.scroll-follow{
+  opacity:var(--scroll-opacity,1);
+  translate:var(--scroll-x,0px) var(--scroll-y,0px);
+  transition:transform .45s cubic-bezier(.22,1,.36,1),background .45s ease,border-color .45s ease,box-shadow .45s ease;
+}
+.home-scroll-active .reveal.scroll-follow:focus-within{
+  opacity:1;
+  translate:0 0;
+}
+@media(prefers-reduced-motion:reduce){
+  .home-scroll-active .reveal.scroll-follow{opacity:1;translate:none}
+}
