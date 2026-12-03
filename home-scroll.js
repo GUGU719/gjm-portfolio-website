@@ -11,14 +11,6 @@
     });
   };
 
-  addItems(".services .section-heading, .showcase .section-heading", [[0, -70]]);
-  addItems(".service-card", [[-100, 0], [0, -85], [0, 85], [100, 0]]);
-  addItems(".showcase-card", [[-100, 0], [100, 0], [-100, 0], [100, 0]]);
-  addItems(".showcase-all", [[0, 75]]);
-  addItems(".about-copy", [[-100, 0]]);
-  addItems(".about-stats .reveal", [[0, -75], [100, 0], [-100, 0], [100, 0], [-100, 0], [0, 75]]);
-  addItems(".experience-card", [[-100, 0]]);
-  addItems(".experience-copy", [[100, 0]]);
   addItems(".contact-copy", [[-100, 0]]);
   addItems(".contact-details", [[100, 0]]);
 

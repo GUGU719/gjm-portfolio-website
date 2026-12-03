@@ -1,0 +1,38 @@
+/* Work experience enters once. The unenhanced and reduced-motion states stay visible. */
+.experience-line::before{height:100%}
+.experience-line i{border-color:var(--lime)}
+.experience-line i:nth-child(1){--marker-position:10%}
+.experience-line i:nth-child(2){--marker-position:50%}
+.experience-line i:nth-child(3){--marker-position:90%}
+.experience-list{position:relative}
+
+@media(prefers-reduced-motion:no-preference){
+  .experience-section.exp-motion-ready .experience-card{
+    transition:opacity .65s ease,translate .65s cubic-bezier(.22,1,.36,1),transform .35s,background .35s;
+  }
+  .experience-section.exp-motion-ready .experience-card:not(.exp-visible){
+    opacity:0;
+    translate:0 16px;
+  }
+  .experience-section.exp-motion-ready .experience-copy{
+    transition:opacity .65s ease;
+  }
+  .experience-section.exp-motion-ready .experience-copy:not(.exp-visible){opacity:0}
+  .experience-section.exp-motion-ready .experience-line::before{
+    height:100%;
+    transform:scaleY(var(--experience-motion-progress,0));
+    transform-origin:top;
+    transition:transform .65s linear;
+  }
+  .experience-section.exp-motion-ready .experience-line i:not(.is-passed){border-color:#404960}
+}
+
+@media(max-width:700px) and (prefers-reduced-motion:no-preference){
+  .experience-section.exp-motion-ready .experience-card:not(.exp-visible){translate:0 8px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .experience-section .experience-card,.experience-section .experience-copy{opacity:1;translate:none}
+  .experience-line::before{height:100%;transform:none}
+  .experience-line i{border-color:var(--lime)}
+}

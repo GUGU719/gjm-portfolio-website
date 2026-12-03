@@ -1,0 +1,69 @@
+/* Match the cover button's rounded selection treatment without changing layout. */
+.showcase .showcase-link,
+.showcase-all .pill,
+.about-section .about-resume{
+  position:relative;
+  isolation:isolate;
+  transition:color .45s ease,background .45s ease,border-color .45s ease,box-shadow .45s ease;
+}
+.showcase .showcase-link::before,
+.showcase-all .pill::before,
+.about-section .about-resume::before{
+  content:"";
+  position:absolute;
+  inset:7px 7px 7px auto;
+  width:var(--button-fill-width,54px);
+  border-radius:999px;
+  background:#4c4ac5;
+  opacity:var(--button-fill-opacity,0);
+  z-index:-1;
+  transition:width .45s cubic-bezier(.22,1,.36,1),opacity .45s ease;
+}
+.showcase .showcase-link::before{
+  inset:4px 5px 4px auto;
+  width:var(--button-fill-width,28px);
+}
+.showcase .showcase-link span,
+.showcase-all .pill span,
+.about-section .about-resume span{transition:background .45s ease,color .45s ease}
+.showcase .showcase-link span svg{display:block;width:20px;height:20px}
+.showcase-all .pill span svg,.about-section .about-resume span svg{display:block;width:24px;height:24px}
+
+.showcase .showcase-card:focus-within .showcase-link,
+.showcase .showcase-link:is(:focus-visible,:active),
+.showcase-all .pill:is(:focus-visible,:active),
+.about-section .about-resume:is(:focus-visible,:active){
+  --button-fill-width:calc(100% - 14px);
+  --button-fill-opacity:1;
+  background:var(--lime);
+  border-color:var(--lime);
+  color:#fff;
+  transform:none;
+}
+.showcase .showcase-card:focus-within .showcase-link,
+.showcase .showcase-link:is(:focus-visible,:active){--button-fill-width:calc(100% - 10px)}
+.showcase .showcase-card:focus-within .showcase-link span,
+.showcase .showcase-link:is(:focus-visible,:active) span,
+.showcase-all .pill:is(:focus-visible,:active) span,
+.about-section .about-resume:is(:focus-visible,:active) span{background:transparent;color:#fff;transform:none}
+
+@media(hover:hover) and (pointer:fine){
+  .showcase .showcase-card:hover .showcase-link,
+  .showcase-all .pill:hover,
+  .about-section .about-resume:hover{
+    --button-fill-width:calc(100% - 14px);
+    --button-fill-opacity:1;
+    background:var(--lime);
+    border-color:var(--lime);
+    color:#fff;
+    transform:none;
+  }
+  .showcase .showcase-card:hover .showcase-link{--button-fill-width:calc(100% - 10px)}
+  .showcase .showcase-card:hover .showcase-link span,
+  .showcase-all .pill:hover span,
+  .about-section .about-resume:hover span{background:transparent;color:#fff;transform:none}
+}
+@media(max-width:1600px){
+  .showcase-all .pill::before,.about-section .about-resume::before{width:var(--button-fill-width,41px)}
+  .showcase .showcase-link::before{width:var(--button-fill-width,24px)}
+}

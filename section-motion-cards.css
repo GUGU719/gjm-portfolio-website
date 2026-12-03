@@ -1,0 +1,60 @@
+/* The service and portfolio sections keep their existing dimensions while entering. */
+.services .section-heading.reveal,
+.services .service-card.reveal,
+.showcase .section-heading.reveal,
+.showcase .showcase-card.reveal{opacity:1;translate:none}
+
+.services .section-heading.motion-pending,
+.services .service-card.motion-pending,
+.showcase .section-heading.motion-pending,
+.showcase .showcase-card.motion-pending{
+  opacity:0;
+  transition:opacity .65s ease var(--section-delay,0ms),translate .65s cubic-bezier(.22,1,.36,1) var(--section-delay,0ms),transform .35s ease,box-shadow .35s ease,background .35s ease;
+}
+.services .section-heading.motion-pending,
+.services .service-card.motion-pending{translate:0 16px}
+.showcase .section-heading.motion-pending,
+.showcase .showcase-card.motion-pending{translate:none}
+.services .section-heading.motion-pending.motion-visible,
+.services .service-card.motion-pending.motion-visible,
+.showcase .section-heading.motion-pending.motion-visible,
+.showcase .showcase-card.motion-pending.motion-visible{opacity:1;translate:none}
+.showcase .showcase-card.motion-pending .showcase-art{
+  transform:scale(1.05);
+  filter:blur(2px);
+  transition:transform .8s cubic-bezier(.22,1,.36,1) var(--section-delay,0ms),filter .8s ease var(--section-delay,0ms);
+}
+.showcase .showcase-card.motion-pending.motion-visible .showcase-art{transform:scale(1);filter:blur(0)}
+
+/* Keyboard focus must reveal a card even before its intersection callback. */
+.services .service-card.motion-pending:focus-within,
+.showcase .showcase-card.motion-pending:focus-within{opacity:1;translate:none;transition-delay:0s}
+.showcase .showcase-card.motion-pending:focus-within .showcase-art{transform:scale(1);filter:blur(0);transition-delay:0s}
+
+.services .service-card{transform:none;transition:transform .35s ease,box-shadow .35s ease,background .35s ease}
+.services .card-content img{transform:scale(1);transition:transform .6s ease}
+.showcase .showcase-card:hover{transform:none}
+@media(hover:hover) and (pointer:fine){
+  .services .service-card:hover .card-content img{transform:scale(1.04)}
+  .showcase .showcase-card:hover .showcase-art,
+  .showcase .showcase-card.motion-pending.motion-visible:hover .showcase-art{transform:scale(1.035);filter:blur(0);transition-delay:0s}
+  .showcase .showcase-card:hover .showcase-link{background:var(--lime);border-color:var(--lime);color:#101935}
+}
+.showcase .showcase-card:focus-within .showcase-link{background:var(--lime);border-color:var(--lime);color:#101935}
+@media(hover:none){
+  .services .service-card:hover{background:var(--card);box-shadow:none;transform:none}
+  .services .service-card:hover .card-content img{transform:none}
+  .showcase .showcase-card:hover{background:#171e3b;box-shadow:none;transform:none}
+  .showcase .showcase-card:hover .showcase-art{transform:none}
+}
+@media(max-width:700px){
+  .services .section-heading.motion-pending,.services .service-card.motion-pending{translate:0 8px}
+  .services .section-heading.motion-pending.motion-visible,.services .service-card.motion-pending.motion-visible{translate:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .services .section-heading.motion-pending,.services .service-card.motion-pending,
+  .showcase .section-heading.motion-pending,.showcase .showcase-card.motion-pending{opacity:1;translate:none;transition:none}
+  .showcase .showcase-card.motion-pending .showcase-art{transform:none;filter:none;transition:none}
+  .services .service-card:hover,.services .service-card:hover .card-content img,
+  .showcase .showcase-card:hover .showcase-art{transform:none}
+}

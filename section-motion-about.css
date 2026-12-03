@@ -1,0 +1,27 @@
+/* About section: one quiet entrance; the layout stays in its final position. */
+@media (prefers-reduced-motion: no-preference) {
+  .about-copy.about-motion-ready,
+  .about-stat.about-motion-ready,
+  .about-art.about-motion-ready {
+    opacity: 0;
+    transition: opacity .65s ease, translate .65s cubic-bezier(.22, 1, .36, 1), border-color .35s, background .35s, transform .35s;
+  }
+  .about-copy.about-motion-ready { translate: -20px 0; }
+  .about-stat.about-motion-ready { translate: 20px 0; }
+  .about-art.about-motion-ready { translate: 0 16px; }
+  .about-copy.about-motion-visible,
+  .about-stat.about-motion-visible,
+  .about-art.about-motion-visible,
+  .about-copy.about-motion-ready:focus-within { opacity: 1; translate: 0 0; }
+  @media (max-width: 700px) {
+    .about-copy.about-motion-ready { translate: -10px 0; }
+    .about-stat.about-motion-ready { translate: 10px 0; }
+    .about-art.about-motion-ready { translate: 0 8px; }
+    .about-copy.about-motion-visible,
+    .about-stat.about-motion-visible,
+    .about-art.about-motion-visible,
+    .about-copy.about-motion-ready:focus-within { translate: 0 0; }
+  }
+}
+/* Decorative art stays still after its entrance. */
+.about-section .about-art:hover img { transform: none; }

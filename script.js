@@ -41,6 +41,34 @@ if (menuToggle && menu) {
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const revealElements = document.querySelectorAll(".reveal");
 
+// Reveal the original title artwork letter by letter while retaining its exact layout.
+const heroTitle = document.querySelector(".hero-title");
+if (heroTitle && !reducedMotion.matches && window.CSS && CSS.supports("clip-path", "inset(0)")) {
+  const rows = [
+    { top: 0, bottom: 390, edges: [0, 103, 381, 649, 919, 1139, 1309, 1364, 1593, 2096] },
+    { top: 390, bottom: 703, edges: [0, 123, 318, 539, 713, 979, 1148, 1320, 1430, 1532, 1701, 1808, 1927, 2096] }
+  ];
+  const fragments = document.createDocumentFragment();
+  let index = 0;
+  rows.forEach(({ top, bottom, edges }) => {
+    for (let i = 0; i < edges.length - 1; i += 1) {
+      const letter = document.createElement("span");
+      letter.className = "hero-title-letter";
+      letter.setAttribute("aria-hidden", "true");
+      letter.style.clipPath = `inset(${top / 703 * 100}% ${(2096 - edges[i + 1]) / 2096 * 100}% ${(703 - bottom) / 703 * 100}% ${edges[i] / 2096 * 100}%)`;
+      letter.style.setProperty("--letter-delay", `${index * 0.1}s`);
+      fragments.appendChild(letter);
+      index += 1;
+    }
+  });
+  fragments.lastElementChild.addEventListener("animationend", () => {
+    heroTitle.classList.remove("is-letter-animated");
+    heroTitle.querySelectorAll(".hero-title-letter").forEach((letter) => letter.remove());
+  }, { once: true });
+  heroTitle.appendChild(fragments);
+  heroTitle.classList.add("is-letter-animated");
+}
+
 const ticker = document.querySelector(".ticker");
 const tickerTrack = document.querySelector(".ticker-track");
 const tickerGroup = document.querySelector(".ticker-group");
@@ -75,78 +103,6 @@ if ("IntersectionObserver" in window && !reducedMotion.matches) {
   }, { threshold: 0.05, rootMargin: "0px 0px -5% 0px" });
 
   revealElements.forEach((element) => observer.observe(element));
-}
-
-if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-  const hero = document.querySelector(".hero");
-  if (hero) {
-    let frame = 0;
-    let pointerX = 0;
-    let pointerY = 0;
-    const properties = ["--hero-bg-x", "--hero-bg-y", "--hero-light-x", "--hero-light-y", "--hero-title-x", "--hero-title-y"];
-    const resetHero = () => {
-      cancelAnimationFrame(frame);
-      frame = 0;
-      properties.forEach((property) => hero.style.removeProperty(property));
-    };
-
-    hero.addEventListener("pointermove", (event) => {
-      if (reducedMotion.matches) return;
-      pointerX = event.clientX;
-      pointerY = event.clientY;
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        const bounds = hero.getBoundingClientRect();
-        const x = (pointerX - bounds.left) / bounds.width - 0.5;
-        const y = (pointerY - bounds.top) / bounds.height - 0.5;
-        hero.style.setProperty("--hero-bg-x", `${(x * -56).toFixed(1)}px`);
-        hero.style.setProperty("--hero-bg-y", `${(y * -36).toFixed(1)}px`);
-        hero.style.setProperty("--hero-light-x", `${(x * 70).toFixed(1)}px`);
-        hero.style.setProperty("--hero-light-y", `${(y * 45).toFixed(1)}px`);
-        hero.style.setProperty("--hero-title-x", `${(x * 24).toFixed(1)}px`);
-        hero.style.setProperty("--hero-title-y", `${(y * 16).toFixed(1)}px`);
-        frame = 0;
-      });
-    });
-    hero.addEventListener("pointerleave", resetHero);
-    reducedMotion.addEventListener("change", resetHero);
-  }
-
-  document.querySelectorAll(".service-card").forEach((card) => {
-    card.addEventListener("pointermove", (event) => {
-      if (reducedMotion.matches) return;
-      const bounds = card.getBoundingClientRect();
-      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-      card.style.setProperty("--tilt-x", `${(-y * 8).toFixed(2)}deg`);
-      card.style.setProperty("--tilt-y", `${(x * 8).toFixed(2)}deg`);
-      card.style.setProperty("--image-x", `${(x * -16).toFixed(2)}px`);
-      card.style.setProperty("--image-y", `${(y * -16).toFixed(2)}px`);
-      card.style.setProperty("--shine-x", `${(100 - (x + 0.5) * 100).toFixed(2)}%`);
-    });
-
-    card.addEventListener("pointerleave", () => {
-      card.style.removeProperty("--tilt-x");
-      card.style.removeProperty("--tilt-y");
-      card.style.removeProperty("--image-x");
-      card.style.removeProperty("--image-y");
-      card.style.removeProperty("--shine-x");
-    });
-  });
-  document.querySelectorAll(".showcase-card").forEach((card) => {
-    card.addEventListener("pointermove", (event) => {
-      if (reducedMotion.matches) return;
-      const bounds = card.getBoundingClientRect();
-      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-      card.style.setProperty("--image-x", `${(x * -8).toFixed(2)}px`);
-      card.style.setProperty("--image-y", `${(y * -8).toFixed(2)}px`);
-    });
-    card.addEventListener("pointerleave", () => {
-      card.style.removeProperty("--image-x");
-      card.style.removeProperty("--image-y");
-    });
-  });
 }
 
 const collections = {

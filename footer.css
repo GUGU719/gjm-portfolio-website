@@ -1,4 +1,6 @@
 .contact-footer{background:#00132e;padding:160px 0 185px}
+.js-reveal .contact-footer.reveal{translate:none;transition:opacity 1.05s ease}
+.js-reveal .contact-footer.reveal:focus-within{opacity:1}
 .contact-inner{width:74.5%;max-width:1430px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:start}
 .contact-logo{display:block;width:max-content;margin:-16px 0 -16px -22px}
 .contact-logo img{width:141px}
