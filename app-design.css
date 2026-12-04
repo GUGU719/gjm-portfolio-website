@@ -31,3 +31,10 @@
   .project-description{width:88%;margin-bottom:18px;font-size:13px}
   .app-separator{width:12px;height:44px}
 }
+
+/* Keep sliced project images aligned as one continuous artwork. */
+.image-segments{display:block;overflow:hidden;line-height:0}
+.image-segments img{display:block;width:100%;height:auto}
+.app-case-framed .image-segments{border-radius:clamp(2px,.73vw,14px)}
+.app-case-framed .image-segments img{border-radius:0}
+@media(max-width:700px){.app-case-framed .image-segments{border-radius:clamp(2px,.82vw,6px)}}

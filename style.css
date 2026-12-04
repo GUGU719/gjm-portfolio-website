@@ -20,11 +20,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offse
 .logo{display:flex;align-items:center;justify-content:center;min-height:62px;padding:10px 24px;border-radius:40px;background:rgba(8,20,49,.8)}
 .logo img{width:124px}
 .header-actions{display:flex;gap:24px;align-items:center}
-.email,.menu-toggle{height:62px;border:0;border-radius:40px;background:rgba(13,30,66,.64);color:#d6dae7;display:flex;align-items:center;justify-content:center;font-size:17px;transition:background .45s cubic-bezier(.22,1,.36,1),color .45s cubic-bezier(.22,1,.36,1),transform .45s cubic-bezier(.22,1,.36,1)}
+.email,.menu-toggle{height:62px;border:0;border-radius:40px;background:rgba(8,20,49,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#d6dae7;display:flex;align-items:center;justify-content:center;font-size:17px;transition:background .45s cubic-bezier(.22,1,.36,1),color .45s cubic-bezier(.22,1,.36,1),transform .45s cubic-bezier(.22,1,.36,1)}
 .email{padding:0 28px}
 .menu-toggle{gap:18px;padding:0 23px;cursor:pointer}
 .header.is-scrolled .logo{background:rgba(8,20,49,.96)}
-.header.is-scrolled .email,.header.is-scrolled .menu-toggle{background:rgba(13,30,66,.96)}
+.header.is-scrolled .email,.header.is-scrolled .menu-toggle{background:rgba(8,20,49,.96)}
 .email:hover,.menu-toggle:hover{background:rgba(37,57,99,.9);color:#fff;transform:translateY(-2px)}
 .header.is-scrolled .email:hover,.header.is-scrolled .menu-toggle:hover{background:rgba(37,57,99,.96)}
 .menu-lines{display:grid;gap:5px;width:22px}
@@ -77,8 +77,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offse
 @media(prefers-reduced-motion:no-preference){
   .hero .header{animation:hero-header-enter 2.8s cubic-bezier(.22,1,.36,1) both}
   .hero-actions> .profile,.hero-actions> .pill{animation:hero-actions-enter 2.8s cubic-bezier(.22,1,.36,1) both}
-  .hero-title.is-letter-animated img{opacity:0}
-  .hero-title-letter{display:block;position:absolute;inset:0;background:url("assets/标题.png") center/100% 100% no-repeat;pointer-events:none;animation:hero-letter-enter .6s ease both;animation-delay:var(--letter-delay)}
+  .hero-title.is-letter-animated img{opacity:.16}
+  .hero-title-letter{display:block;position:absolute;inset:0;background:url("assets/标题.png") center/100% 100% no-repeat;pointer-events:none;animation:hero-letter-enter .28s ease-out both;animation-delay:var(--letter-delay)}
 }
 @keyframes hero-header-enter{from{opacity:0;translate:0 -34px}to{opacity:1;translate:0 0}}
 @keyframes hero-letter-enter{from{opacity:0}to{opacity:1}}
@@ -86,7 +86,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offse
 .ticker{overflow:hidden;background:#171e3b;min-height:100px;display:flex;align-items:center}
 .ticker-track{display:flex;width:max-content;animation:marquee 24s ease-in-out infinite alternate}
 .ticker:hover .ticker-track{animation-play-state:paused}
-.ticker-group{display:flex;align-items:center;gap:72px;padding-right:72px;white-space:nowrap;font-size:24px;font-weight:500}
+.ticker-group{display:flex;align-items:center;gap:96px;padding-right:96px;white-space:nowrap;font-size:24px;font-weight:500}
 .ticker-group b{color:var(--lime);font-weight:600}
 .ticker-group i{font-style:normal;color:var(--lime);font-size:34px}
 @keyframes marquee{to{transform:translateX(calc(-1 * var(--ticker-distance, 50%)))}}
@@ -134,7 +134,7 @@ body:has(.portfolio-dialog[open]){overflow:hidden}
   .logo{min-height:50px;padding:9px 19px}.logo img{width:95px}.email,.menu-toggle{height:50px;font-size:14px}.header-actions{gap:14px}
   .profile{height:55px;min-width:190px}.profile img{width:43px;height:43px}.profile strong{font-size:13px}.profile small{font-size:9px}
   .pill{height:55px;font-size:13px}.pill span{width:41px;height:41px;font-size:21px}.hero-actions{gap:18px}
-  .ticker{min-height:76px}.ticker-group{font-size:18px;gap:64px;padding-right:64px}.ticker-group i{font-size:26px}
+  .ticker{min-height:76px}.ticker-group{font-size:18px;gap:88px;padding-right:88px}.ticker-group i{font-size:26px}
   .services{padding:140px 0}.section-heading{margin-bottom:70px}.section-heading h2{font-size:40px}.section-heading p{font-size:22px}
   .service-card{min-height:420px;padding:20px}.card-content h3{font-size:19px}.card-content p{font-size:12px}
 }
@@ -147,7 +147,7 @@ body:has(.portfolio-dialog[open]){overflow:hidden}
 }
 @media(max-width:480px){
   .hero{min-height:570px}.hero-content{top:31%}.hero-actions{margin-top:35px}.profile{margin-right:100%}
-  .pill{padding-left:18px;gap:12px}.ticker{min-height:64px}.ticker-group{font-size:15px;gap:40px;padding-right:40px}.ticker-group i{font-size:22px}
+  .pill{padding-left:18px;gap:12px}.ticker{min-height:64px}.ticker-group{font-size:15px;gap:56px;padding-right:56px}.ticker-group i{font-size:22px}
   .services{padding:90px 0}.section-heading{margin-bottom:48px}.section-heading h2{font-size:27px}.section-heading p{font-size:18px}
   .service-grid{grid-template-columns:1fr}.service-card{min-height:360px;padding:22px}.card-content p{font-size:13px;min-height:0}.card-image{max-height:210px}
   .dialog-content{padding-top:60px}.dialog-content h2{font-size:40px}.dialog-project h3{font-size:20px}

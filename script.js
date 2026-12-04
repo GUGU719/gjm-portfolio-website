@@ -41,7 +41,7 @@ if (menuToggle && menu) {
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const revealElements = document.querySelectorAll(".reveal");
 
-// Reveal the original title artwork letter by letter while retaining its exact layout.
+// Reveal the original title artwork over a dim ghost preview, without changing its layout.
 const heroTitle = document.querySelector(".hero-title");
 if (heroTitle && !reducedMotion.matches && window.CSS && CSS.supports("clip-path", "inset(0)")) {
   const rows = [
@@ -61,10 +61,16 @@ if (heroTitle && !reducedMotion.matches && window.CSS && CSS.supports("clip-path
       index += 1;
     }
   });
-  fragments.lastElementChild.addEventListener("animationend", () => {
+  const finishHeroTitle = () => {
     heroTitle.classList.remove("is-letter-animated");
     heroTitle.querySelectorAll(".hero-title-letter").forEach((letter) => letter.remove());
-  }, { once: true });
+    reducedMotion.removeEventListener("change", handleHeroMotionChange);
+  };
+  const handleHeroMotionChange = (event) => {
+    if (event.matches) finishHeroTitle();
+  };
+  reducedMotion.addEventListener("change", handleHeroMotionChange);
+  fragments.lastElementChild.addEventListener("animationend", finishHeroTitle, { once: true });
   heroTitle.appendChild(fragments);
   heroTitle.classList.add("is-letter-animated");
 }

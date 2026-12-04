@@ -1,0 +1,8 @@
+.celebration-cursor-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
